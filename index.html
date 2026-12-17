@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부천시지속가능발전협의회 공개 자료</title>
+<meta name="description" content="부천시지속가능발전협의회 활동에서 나온 웹 보고서와 기록을 생태·교육·모니터링 분야별로 모았습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="부천시지속가능발전협의회 공개 자료">
+<meta property="og:description" content="부천시지속가능발전협의회 활동에서 나온 웹 보고서와 기록을 생태·교육·모니터링 분야별로 모았습니다.">
+<meta property="og:url" content="https://bucheon-sdgs-data.github.io/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://bucheon-sdgs-data.github.io/img/logo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face {
+  font-family: "Pretendard Hub";
+  src: url("fonts/pretendard-hub.woff") format("woff");
+  font-weight: 400 900;
+  font-display: swap;
+}
+:root {
+  --paper: #ffffff;
+  --pale: #F5F7F6;
+  --ink: #16262E;
+  --muted: #465B63;
+  --rule: #DCE3E1;
+  --eco: #3B6B2F;
+  --edu: #3E4F8C;
+  --mon: #075F65;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Pretendard Hub", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+/* Masthead: the address, the name, one line on what is here. */
+.masthead { background: var(--pale); padding: 56px 0 40px; }
+.address { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
+h1 { margin: 0; font-size: clamp(30px, 5vw, 44px); line-height: 1.2; font-weight: 750; letter-spacing: -0.01em; }
+.lead { margin: 14px 0 0; max-width: 38em; font-size: 18px; color: var(--muted); }
+
+/* The part index is the one loud element: each field name, large, in its own colour,
+   with how many sites it holds. The colours mark the field again on every entry below. */
+.parts { list-style: none; margin: 40px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 44px; }
+.parts a { display: inline-flex; align-items: baseline; gap: 10px; text-decoration: none; }
+.parts .name { font-size: clamp(40px, 8vw, 64px); line-height: 1.1; font-weight: 820; letter-spacing: -0.02em; }
+.parts .count { font-size: 18px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.parts a:hover .name { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 8px; }
+.eco { --part: var(--eco); }
+.edu { --part: var(--edu); }
+.mon { --part: var(--mon); }
+.parts .name, .part h2 { color: var(--part); }
+
+/* Field sections and their entries. */
+.part { padding: 52px 0 8px; scroll-margin-top: 16px; }
+.part + .part { border-top: 1px solid var(--rule); }
+.part h2 { margin: 0 0 22px; font-size: 26px; line-height: 1.3; font-weight: 800; }
+.entries { list-style: none; margin: 0; padding: 0; }
+.entry { position: relative; margin: 0 0 40px; padding-left: 22px; border-left: 4px solid var(--part); }
+.entry h3 { margin: 0; font-size: 22px; line-height: 1.4; font-weight: 700; }
+.entry h3 a { text-decoration: none; }
+.entry h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.entry p { margin: 8px 0 0; max-width: 40em; }
+.entry dl { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+.entry dl div { display: flex; gap: 6px; }
+.entry dt { font-weight: 600; }
+.entry dd { margin: 0; }
+.entry .url { margin-top: 6px; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.nowrap { white-space: nowrap; }
+
+footer { margin-top: 24px; padding: 28px 0 48px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
+footer p { margin: 0 0 6px; }
+
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .masthead { padding: 40px 0 32px; }
+  .parts { gap: 4px 28px; margin-top: 32px; }
+  .part { padding-top: 40px; }
+  .entry { padding-left: 16px; }
+  .entry h3 { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="address">bucheon-sdgs-data.github.io</p>
+    <h1>부천시지속가능발전협의회 공개 자료</h1>
+    <p class="lead">협의회 활동에서 나온 웹 보고서와 기록을 분야별로 모았습니다. 새 자료가 나오면 이곳에 더합니다.</p>
+    <ul class="parts" aria-label="분야">
+      <li class="eco"><a href="#eco"><span class="name">생태</span><span class="count">2개</span></a></li>
+      <li class="edu"><a href="#edu"><span class="name">교육</span><span class="count">1개</span></a></li>
+      <li class="mon"><a href="#mon"><span class="name">모니터링</span><span class="count">1개</span></a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!--
+    새 사이트를 더할 때: 해당 분야의 <ol class="entries"> 안에 아래 틀을 복사해 맨 위에 넣고,
+    머리말의 분야 개수(1개 → 2개)도 함께 고친다. 새 분야는 <section class="part">를 하나 더 만들고
+    색 변수(--eco 등)와 머리말 목록에 한 줄을 더한다.
+
+    <li class="entry">
+      <h3><a href="https://주소/">사이트 제목</a></h3>
+      <p>무엇을 담았는지 한두 문장.</p>
+      <dl>
+        <div><dt>형식</dt><dd>웹 보고서</dd></div>
+        <div><dt>기간</dt><dd>2027년 ○월</dd></div>
+      </dl>
+      <p class="url">주소/</p>
+    </li>
+  -->
+
+  <section class="part eco" id="eco" aria-labelledby="eco-title">
+    <div class="wrap">
+      <h2 id="eco-title">생태</h2>
+      <ol class="entries">
+        <li class="entry">
+          <h3><a href="https://summer-0814.github.io/yeokgok-wetland-archive/">역곡습지 생태공원 민관거버넌스 협의과정</a></h3>
+          <p>역곡공공주택지구에서 시민이 발견한 맹꽁이 서식 습지를 생태공원으로 지키려고, 2024년 첫 모니터링부터 2026년 11월까지 <span class="nowrap">시민사회·부천시·LH·시공사가</span> 나눈 협의와 활동을 날짜순으로 정리한 기록입니다.</p>
+          <dl>
+            <div><dt>형식</dt><dd>기록 아카이브</dd></div>
+            <div><dt>기간</dt><dd>2024년~2026년 11월</dd></div>
+          </dl>
+          <p class="url">summer-0814.github.io/yeokgok-wetland-archive/</p>
+        </li>
+        <li class="entry">
+          <h3><a href="https://bucheon-sdgs-data.github.io/bcdaejang/">부천대장지구 멸종위기종과 대체서식지</a></h3>
+          <p>부천대장 신도시 공사 구역에서 옮겨 온 금개구리와 맹꽁이가 사는 가이주지의 현재 상황을 현장 기록과 공개 자료로 살피고, 함께 만들어 갈 본이주지를 이야기합니다. 기후위기부천비상행동이 기사·기록·경과를 정리한 사이트입니다.</p>
+          <dl>
+            <div><dt>형식</dt><dd>기록 아카이브</dd></div>
+            <div><dt>경과</dt><dd>2010년~2026년</dd></div>
+          </dl>
+          <p class="url">bucheon-sdgs-data.github.io/bcdaejang/</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="part edu" id="edu" aria-labelledby="edu-title">
+    <div class="wrap">
+      <h2 id="edu-title">교육</h2>
+      <ol class="entries">
+        <li class="entry">
+          <h3><a href="https://summer-0814.github.io/20261125-Bucheon-Education-debate/">회복적 정의 ESD 교육체계 시민 숙의 근거 보고서</a></h3>
+          <p>2026년 11월 25일 부천교육대토론회의 발제 6편과 라운드테이블 논의를 바탕으로 공동의 <span class="nowrap">약속(선언)과</span> 5대 제안을 정리했습니다. 테이블별 토론 기록 원문도 함께 실었습니다.</p>
+          <dl>
+            <div><dt>형식</dt><dd>근거 보고서</dd></div>
+            <div><dt>날짜</dt><dd>2026년 11월 25일 토론회</dd></div>
+          </dl>
+          <p class="url">summer-0814.github.io/20261125-Bucheon-Education-debate/</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="part mon" id="mon" aria-labelledby="mon-title">
+    <div class="wrap">
+      <h2 id="mon-title">모니터링</h2>
+      <ol class="entries">
+        <li class="entry">
+          <h3><a href="https://bucheon-sdgs-data.github.io/bucheon-festival-review/">부천의 네 축제에서 찾은 2027년 운영 과제</a></h3>
+          <p>2026 부천 국제축제 지속가능성 모니터링 보고서입니다. 네 축제의 경제·사회·환경 모니터링 결과를 바탕으로 부천시와 축제 주최 측에 2027년 다회용기 운영 방안과 다음 시범사업을 제안합니다.</p>
+          <dl>
+            <div><dt>형식</dt><dd>웹 보고서</dd></div>
+            <div><dt>기간</dt><dd>2026년 3~10월</dd></div>
+          </dl>
+          <p class="url">bucheon-sdgs-data.github.io/bucheon-festival-review/</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>각 사이트의 자료 출처와 이용 안내는 해당 사이트에 있습니다.</p>
+    <p><a href="https://github.com/bucheon-sdgs-data">github.com/bucheon-sdgs-data</a></p>
+  </div>
+</footer>
+</body>
+</html>
