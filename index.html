@@ -10,7 +10,7 @@
 <meta property="og:description" content="부천시지속가능발전협의회 활동에서 나온 웹 보고서와 기록을 생태·교육·모니터링 분야별로 모았습니다.">
 <meta property="og:url" content="https://bucheon-sdgs-data.github.io/">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="https://bucheon-sdgs-data.github.io/img/logo.png">
+<meta property="og:image" content="https://img/logo.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1200">
 <link rel="icon" href="img/icon.png">
@@ -50,7 +50,8 @@ a { color: inherit; }
 .nowrap { white-space: nowrap; }
 
 .masthead { padding: 40px 0 36px; }
-.ci { display: block; width: 300px; height: auto; margin: 0 0 24px; }
+.ci-link { display: inline-block; margin: 0 0 24px; border-radius: 4px; }
+.ci { display: block; width: 300px; height: auto; }
 h1 { margin: 0; font-size: clamp(34px, 5vw, 54px); line-height: 1.1; font-weight: 820; letter-spacing: -0.02em; }
 .lead { margin: 12px 0 0; max-width: 40em; font-size: 17px; color: var(--muted); }
 
@@ -79,23 +80,28 @@ h1 { margin: 0; font-size: clamp(34px, 5vw, 54px); line-height: 1.1; font-weight
 .card h3 a:focus-visible::after { outline: 3px solid var(--ink); outline-offset: 2px; }
 .card:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
+/* Each card opens with the site's own first screen, so the four read apart at a glance. */
+.card { padding: 0; overflow: hidden; }
+.card .thumb { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--rule); }
+.card h3 { padding: 14px 16px 16px; }
+
 footer { border-top: 1px solid var(--rule); padding: 24px 0 44px; font-size: 14px; color: var(--muted); }
 footer p { margin: 0 0 6px; }
 
 @media (max-width: 640px) {
   .wrap { padding: 0 18px; }
   .masthead { padding: 28px 0 28px; }
-  .ci { width: 220px; margin-bottom: 20px; }
+  .ci-link { margin-bottom: 20px; }
+  .ci { width: 220px; }
   .board { gap: 16px; padding-bottom: 40px; }
   .field { padding: 16px 12px 12px; }
-  .card { padding: 16px 14px 14px; }
 }
 </style>
 </head>
 <body>
 <header class="masthead">
   <div class="wrap">
-    <img class="ci" src="img/ci-wide.png" width="631" height="132" alt="부천시지속가능발전협의회">
+    <a class="ci-link" href="https://bcsd.or.kr/"><img class="ci" src="img/ci-wide.png" width="631" height="132" alt="부천시지속가능발전협의회 홈페이지"></a>
     <h1><span class="sr">부천시지속가능발전협의회 </span>공개 자료</h1>
     <p class="lead">협의회 활동에서 나온 웹 보고서와 기록을 <span class="nowrap">생태·교육·모니터링</span> 분야별로 모았습니다. 새 자료가 나오면 이곳에 더합니다.</p>
   </div>
@@ -103,8 +109,10 @@ footer p { margin: 0 0 6px; }
 <main class="wrap board">
   <!--
     새 사이트를 더할 때: 해당 분야의 <ol class="cards"> 안에 아래 틀을 복사해 넣고, 분야 머리의 개수(.count)를 고친다.
+    미리보기는 사이트 첫 화면을 1280×800으로 찍어 720×450 JPG로 줄여 img/thumbs/에 넣는다(README 참고).
     글자가 새로 들어가면 fonts/pretendard-hub.woff를 다시 만든다(README 참고).
     <li class="card">
+      <img class="thumb" src="img/thumbs/이름.jpg" width="720" height="450" alt="" loading="lazy">
       <h3><a href="https://주소/">사이트 제목</a></h3>
     </li>
   -->
@@ -112,9 +120,11 @@ footer p { margin: 0 0 6px; }
     <div class="field-head"><h2 id="eco-title">생태</h2><span class="count">사이트 2개</span></div>
     <ol class="cards">
       <li class="card">
+        <img class="thumb" src="img/thumbs/yeokgok.jpg" width="720" height="450" alt="" loading="lazy">
         <h3><a href="https://summer-0814.github.io/yeokgok-wetland-archive/">역곡습지 생태공원 민관거버넌스 협의과정</a></h3>
       </li>
       <li class="card">
+        <img class="thumb" src="img/thumbs/daejang.jpg" width="720" height="450" alt="" loading="lazy">
         <h3><a href="https://bucheon-sdgs-data.github.io/bcdaejang/">부천대장지구 멸종위기종과 대체서식지</a></h3>
       </li>
     </ol>
@@ -123,6 +133,7 @@ footer p { margin: 0 0 6px; }
     <div class="field-head"><h2 id="edu-title">교육</h2><span class="count">사이트 1개</span></div>
     <ol class="cards">
       <li class="card">
+        <img class="thumb" src="img/thumbs/edu.jpg" width="720" height="450" alt="" loading="lazy">
         <h3><a href="https://summer-0814.github.io/20261125-Bucheon-Education-debate/">회복적 정의 ESD 교육체계 시민 숙의 근거 보고서</a></h3>
       </li>
     </ol>
@@ -131,6 +142,7 @@ footer p { margin: 0 0 6px; }
     <div class="field-head"><h2 id="mon-title">모니터링</h2><span class="count">사이트 1개</span></div>
     <ol class="cards">
       <li class="card">
+        <img class="thumb" src="img/thumbs/festival.jpg" width="720" height="450" alt="" loading="lazy">
         <h3><a href="https://bucheon-sdgs-data.github.io/bucheon-festival-review/">부천의 네 축제에서 찾은 2027년 운영 과제</a></h3>
       </li>
     </ol>
