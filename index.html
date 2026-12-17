@@ -53,7 +53,9 @@ a { color: inherit; }
 .ci-link { display: inline-block; margin: 0 0 24px; border-radius: 4px; }
 .ci { display: block; width: 300px; height: auto; }
 h1 { margin: 0; font-size: clamp(34px, 5vw, 54px); line-height: 1.1; font-weight: 820; letter-spacing: -0.02em; }
-.lead { margin: 12px 0 0; max-width: 40em; font-size: 17px; color: var(--muted); }
+/* One sentence per line; long sentences still wrap on narrow screens. */
+.lead { margin: 14px 0 0; font-size: 17px; line-height: 1.7; color: var(--muted); }
+.lead > span { display: block; }
 
 /* One column per field; each card is the site title, and the whole card opens the site. */
 .eco { --part: var(--eco); }
@@ -103,7 +105,11 @@ footer p { margin: 0 0 6px; }
   <div class="wrap">
     <a class="ci-link" href="https://bcsd.or.kr/"><img class="ci" src="img/ci-wide.png" width="631" height="132" alt="부천시지속가능발전협의회 홈페이지"></a>
     <h1><span class="sr">부천시지속가능발전협의회 </span>공개 자료</h1>
-    <p class="lead">협의회 활동에서 나온 웹 보고서와 기록을 <span class="nowrap">생태·교육·모니터링</span> 분야별로 모았습니다. 새 자료가 나오면 이곳에 더합니다.</p>
+    <p class="lead">
+      <span>부천시지속가능발전협의회와 지역 시민사회가 부천의 <span class="nowrap">생태·교육·축제</span> 현장에서 만든 웹 보고서와 기록을 한곳에 모았습니다.</span>
+      <span>각 사이트에서 근거 자료와 출처를 <span class="nowrap">함께 볼 수 있습니다.</span></span>
+      <span>앞으로 만드는 자료도 이곳에 계속 올리겠습니다.</span>
+    </p>
   </div>
 </header>
 <main class="wrap board">
@@ -150,7 +156,7 @@ footer p { margin: 0 0 6px; }
 </main>
 <footer>
   <div class="wrap">
-    <p>각 사이트의 자료 출처와 이용 안내는 해당 사이트에 있습니다.</p>
+    <p>자료 이용 안내는 각 사이트에 있습니다.</p>
     <p><a href="https://github.com/bucheon-sdgs-data">github.com/bucheon-sdgs-data</a></p>
   </div>
 </footer>
