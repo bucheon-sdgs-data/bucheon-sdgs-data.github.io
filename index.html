@@ -46,24 +46,15 @@ body {
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nowrap { white-space: nowrap; }
 
-/* Masthead: the address, the name, one line on what is here, and the board's shape in words. */
-.masthead { padding: 52px 0 36px; }
-.address { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
-h1 { margin: 0; font-size: clamp(28px, 4.2vw, 44px); line-height: 1.2; font-weight: 780; letter-spacing: -0.015em; }
+.masthead { padding: 40px 0 36px; }
+.ci { display: block; width: 300px; height: auto; margin: 0 0 24px; }
+h1 { margin: 0; font-size: clamp(34px, 5vw, 54px); line-height: 1.1; font-weight: 820; letter-spacing: -0.02em; }
 .lead { margin: 12px 0 0; max-width: 40em; font-size: 17px; color: var(--muted); }
-.shape { margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 6px 10px; padding: 0; list-style: none; font-size: 14px; }
-.shape a {
-  display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 10px;
-  border: 1px solid var(--rule); border-radius: 999px; text-decoration: none; color: var(--ink);
-}
-.shape a::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--part); }
-.shape a:hover { border-color: var(--part); }
-.shape .n { color: var(--muted); font-variant-numeric: tabular-nums; }
 
-/* The board: one column per field. Field colour runs down the column so a card
-   always reads with its field; inside each card, the facts sit in the same rows
-   so sites can be compared across columns. */
+/* One column per field; each card is the site title, and the whole card opens the site. */
 .eco { --part: var(--eco); }
 .edu { --part: var(--edu); }
 .mon { --part: var(--mon); }
@@ -72,18 +63,14 @@ h1 { margin: 0; font-size: clamp(28px, 4.2vw, 44px); line-height: 1.2; font-weig
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   padding-bottom: 56px;
 }
-.field { background: var(--pale); border-top: 6px solid var(--part); border-radius: 0 0 10px 10px; padding: 20px 16px 16px; scroll-margin-top: 16px; }
+.field { background: var(--pale); border-top: 6px solid var(--part); border-radius: 0 0 10px 10px; padding: 20px 16px 16px; }
 .field-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 4px 16px; }
 .field h2 { margin: 0; font-size: clamp(30px, 3.4vw, 38px); line-height: 1.1; font-weight: 820; letter-spacing: -0.02em; color: var(--part); }
 .field .count { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 
-.card {
-  position: relative; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px;
-  padding: 18px 18px 16px; transition: border-color .15s ease;
-}
+.card { position: relative; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 18px 18px 16px; }
 .card:hover { border-color: var(--part); }
-.card .kind { margin: 0 0 6px; font-size: 13px; font-weight: 650; color: var(--part); }
 .card h3 { margin: 0; font-size: 19px; line-height: 1.4; font-weight: 720; }
 .card h3 a { text-decoration: none; }
 /* The whole card opens the site; the title stays the real link for screen readers. */
@@ -91,79 +78,44 @@ h1 { margin: 0; font-size: clamp(28px, 4.2vw, 44px); line-height: 1.2; font-weig
 .card h3 a:focus-visible { outline: none; }
 .card h3 a:focus-visible::after { outline: 3px solid var(--ink); outline-offset: 2px; }
 .card:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.card .sum { margin: 8px 0 0; font-size: 15px; color: var(--ink); }
-.facts { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 3em 1fr; gap: 4px 10px; font-size: 14px; }
-.facts div { display: contents; }
-.facts dt { color: var(--muted); font-weight: 600; }
-.facts dd { margin: 0; }
-.card .url { margin: 10px 0 0; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
-.nowrap { white-space: nowrap; }
 
 footer { border-top: 1px solid var(--rule); padding: 24px 0 44px; font-size: 14px; color: var(--muted); }
 footer p { margin: 0 0 6px; }
 
 @media (max-width: 640px) {
   .wrap { padding: 0 18px; }
-  .masthead { padding: 36px 0 28px; }
+  .masthead { padding: 28px 0 28px; }
+  .ci { width: 220px; margin-bottom: 20px; }
   .board { gap: 16px; padding-bottom: 40px; }
   .field { padding: 16px 12px 12px; }
   .card { padding: 16px 14px 14px; }
 }
-@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
 </style>
 </head>
 <body>
 <header class="masthead">
   <div class="wrap">
-    <p class="address">bucheon-sdgs-data.github.io</p>
-    <h1>부천시지속가능발전협의회 <span class="nowrap">공개 자료</span></h1>
-    <p class="lead">협의회 활동에서 나온 웹 보고서와 기록을 분야별로 모았습니다. 새 자료가 나오면 이곳에 더합니다.</p>
-    <ul class="shape" aria-label="분야별 사이트 수">
-      <li class="eco"><a href="#eco">생태 <span class="n">2</span></a></li>
-      <li class="edu"><a href="#edu">교육 <span class="n">1</span></a></li>
-      <li class="mon"><a href="#mon">모니터링 <span class="n">1</span></a></li>
-    </ul>
+    <img class="ci" src="img/ci-wide.png" width="631" height="132" alt="부천시지속가능발전협의회">
+    <h1><span class="sr">부천시지속가능발전협의회 </span>공개 자료</h1>
+    <p class="lead">협의회 활동에서 나온 웹 보고서와 기록을 <span class="nowrap">생태·교육·모니터링</span> 분야별로 모았습니다. 새 자료가 나오면 이곳에 더합니다.</p>
   </div>
 </header>
 <main class="wrap board">
   <!--
-    새 사이트를 더할 때: 해당 분야의 <ol class="cards"> 안에 아래 틀을 복사해 넣고,
-    분야 머리의 개수(.count)와 맨 위 분야 목록(.shape)의 숫자도 함께 고친다.
-    새 분야는 <section class="field">를 하나 더 만들고, 색 변수(--eco 등)와 .shape에 한 줄을 더한다.
+    새 사이트를 더할 때: 해당 분야의 <ol class="cards"> 안에 아래 틀을 복사해 넣고, 분야 머리의 개수(.count)를 고친다.
     글자가 새로 들어가면 fonts/pretendard-hub.woff를 다시 만든다(README 참고).
     <li class="card">
-      <p class="kind">웹 보고서</p>
       <h3><a href="https://주소/">사이트 제목</a></h3>
-      <p class="sum">무엇을 담았는지 한 문장.</p>
-      <dl class="facts">
-        <div><dt>기간</dt><dd>2027년 ○월</dd></div>
-        <div><dt>주체</dt><dd>만든 곳</dd></div>
-      </dl>
-      <p class="url">주소/</p>
     </li>
   -->
   <section class="field eco" id="eco" aria-labelledby="eco-title">
     <div class="field-head"><h2 id="eco-title">생태</h2><span class="count">사이트 2개</span></div>
     <ol class="cards">
       <li class="card">
-        <p class="kind">기록 아카이브</p>
         <h3><a href="https://summer-0814.github.io/yeokgok-wetland-archive/">역곡습지 생태공원 민관거버넌스 협의과정</a></h3>
-        <p class="sum">시민이 발견한 맹꽁이 서식 습지를 생태공원으로 지키려고 <span class="nowrap">시민사회·부천시·LH·시공사가</span> 나눈 협의와 활동을 날짜순으로 정리했습니다.</p>
-        <dl class="facts">
-          <div><dt>기간</dt><dd>2024년~2026년 11월</dd></div>
-          <div><dt>주체</dt><dd>부천시지속가능발전협의회</dd></div>
-        </dl>
-        <p class="url">summer-0814.github.io/yeokgok-wetland-archive/</p>
       </li>
       <li class="card">
-        <p class="kind">기록 아카이브</p>
         <h3><a href="https://bucheon-sdgs-data.github.io/bcdaejang/">부천대장지구 멸종위기종과 대체서식지</a></h3>
-        <p class="sum">공사 구역에서 가이주지로 옮겨 온 금개구리와 맹꽁이의 현재 상황을 현장 기록과 공개 자료로 살피고, 함께 만들어 갈 본이주지를 이야기합니다.</p>
-        <dl class="facts">
-          <div><dt>기간</dt><dd>2010년~2026년 경과</dd></div>
-          <div><dt>주체</dt><dd>기후위기부천비상행동</dd></div>
-        </dl>
-        <p class="url">bucheon-sdgs-data.github.io/bcdaejang/</p>
       </li>
     </ol>
   </section>
@@ -171,14 +123,7 @@ footer p { margin: 0 0 6px; }
     <div class="field-head"><h2 id="edu-title">교육</h2><span class="count">사이트 1개</span></div>
     <ol class="cards">
       <li class="card">
-        <p class="kind">근거 보고서·공공데이터</p>
         <h3><a href="https://summer-0814.github.io/20261125-Bucheon-Education-debate/">회복적 정의 ESD 교육체계 시민 숙의 근거 보고서</a></h3>
-        <p class="sum">부천교육대토론회의 발제 6편과 라운드테이블 논의로 공동의 <span class="nowrap">약속(선언)과</span> 5대 제안을 정리하고, 테이블별 토론 기록 원문을 함께 실었습니다.</p>
-        <dl class="facts">
-          <div><dt>기간</dt><dd>2026년 11월 25일 토론회</dd></div>
-          <div><dt>주체</dt><dd>부천시지속가능발전협의회·부천교육희망네트워크(토론회 주최·주관)</dd></div>
-        </dl>
-        <p class="url">summer-0814.github.io/20261125-Bucheon-Education-debate/</p>
       </li>
     </ol>
   </section>
@@ -186,14 +131,7 @@ footer p { margin: 0 0 6px; }
     <div class="field-head"><h2 id="mon-title">모니터링</h2><span class="count">사이트 1개</span></div>
     <ol class="cards">
       <li class="card">
-        <p class="kind">웹 보고서</p>
         <h3><a href="https://bucheon-sdgs-data.github.io/bucheon-festival-review/">부천의 네 축제에서 찾은 2027년 운영 과제</a></h3>
-        <p class="sum">2026년 네 국제축제의 경제·사회·환경 모니터링 결과로 부천시와 축제 주최 측에 2027년 다회용기 운영 방안과 다음 시범사업을 제안합니다.</p>
-        <dl class="facts">
-          <div><dt>기간</dt><dd>2026년 3~10월</dd></div>
-          <div><dt>주체</dt><dd>부천시지속가능발전협의회 모니터링단</dd></div>
-        </dl>
-        <p class="url">bucheon-sdgs-data.github.io/bucheon-festival-review/</p>
       </li>
     </ol>
   </section>
